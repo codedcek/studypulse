@@ -1,0 +1,312 @@
+/* StudyPulse colour scheme */
+/* These custom properties name reusable values. Other declarations read them with var(...), making shared styling easier to adjust. *//* Reading guide: selectors choose which elements these styles affect; declarations set their visual properties. The cascade combines these rules using origin, importance, layers, specificity and order. */:root {
+    --dark: #0f172a;
+    --blue: #2563eb;
+    --blue-light: #dbeafe;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+}
+
+/* Basic page setup */
+* {
+    box-sizing: border-box;
+}
+
+/* Grid lays out direct children in rows and columns. The track sizes and gap settings below control that arrangement. */body {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-areas:
+        "header header"
+        "nav main"
+        "footer footer";
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--blue-light);
+    color: var(--text);
+}
+
+/* Header */
+header {
+    grid-area: header;
+    background-color: var(--dark);
+    color: var(--white);
+    padding: 20px;
+}
+
+/* Flexbox arranges direct children along a main axis. Direction, alignment and gap settings decide how the items share space. */.header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 18px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+header p {
+    margin: 5px 0 0;
+    color: var(--blue-light);
+}
+
+/* Navigation */
+nav {
+    grid-area: nav;
+    background-color: #e2e8f0;
+    padding-top: 20px;
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav li {
+    margin: 0;
+}
+
+nav a {
+    display: block;
+    padding: 14px 20px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* These declarations apply while the element matches the hover state; they do not themselves create a click action. */nav a:hover {
+    background-color: var(--blue-light);
+}
+
+.selected {
+    background-color: var(--blue-light);
+    border-left: 5px solid var(--blue);
+}
+
+/* Main page area */
+main {
+    grid-area: main;
+    background-color: var(--white);
+    padding: 30px;
+    min-height: 600px;
+}
+
+/* Footer */
+footer {
+    grid-area: footer;
+    background-color: var(--dark);
+    color: var(--white);
+    text-align: center;
+    padding: 15px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* Images */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Home page hero section */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.hero-text h2 {
+    font-size: 2rem;
+    margin-top: 0;
+}
+
+.hero-text p {
+    line-height: 1.6;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+}
+
+.button-link {
+    display: inline-block;
+    background-color: var(--blue);
+    color: var(--white);
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.button-link:hover {
+    background-color: #1d4ed8;
+}
+
+/* Feature cards */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.feature-grid article,
+.advice-section,
+.review-card,
+.reviews-summary,
+.reviews-filter,
+.page-intro {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    background-color: #f8fafc;
+}
+
+.feature-grid h3,
+.advice-section h3 {
+    margin-top: 0;
+    color: var(--dark);
+}
+
+/* About/study advice page */
+.page-intro {
+    margin-bottom: 20px;
+}
+
+.page-intro h2 {
+    margin-top: 0;
+}
+
+.advice-section {
+    margin-bottom: 20px;
+}
+
+.advice-section p {
+    line-height: 1.6;
+}
+
+.advice-section li {
+    margin-bottom: 8px;
+}
+
+/* Reviews page */
+.reviews-summary {
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.reviews-filter {
+    margin-bottom: 20px;
+}
+
+.reviews-filter label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.reviews-filter select {
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.rating-group {
+    margin-bottom: 30px;
+}
+
+.rating-heading {
+    background-color: var(--dark);
+    color: var(--white);
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.review-card h4 {
+    margin: 0 0 8px;
+    color: var(--dark);
+}
+
+.stars {
+    color: #f59e0b;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.review-text {
+    line-height: 1.5;
+}
+
+.reviewer {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 12px;
+}
+
+.review-date {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* Responsive layout for tablets and phones */
+/* Apply this group only when the media condition (screen and (max-width: 800px)) matches. This lets layouts adapt without changing the HTML. */@media screen and (max-width: 800px) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "nav"
+            "main"
+            "footer";
+    }
+
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        padding-top: 0;
+    }
+
+    nav ul {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    nav a {
+        padding: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid,
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+}

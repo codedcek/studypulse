@@ -1,0 +1,11 @@
+# Dependencies and build output
+node_modules/
+dist/
+# macOS / editor files
+.DS_Store
+.vscode/
+.idea/
+*.code-workspace
+# Local secrets – never commit these
+.env
+.env.*

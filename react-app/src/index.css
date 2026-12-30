@@ -1,0 +1,1 @@
+/* Reading guide: selectors choose which elements these styles affect; declarations set their visual properties. The cascade combines these rules using origin, importance, layers, specificity and order. */@import "tailwindcss";
